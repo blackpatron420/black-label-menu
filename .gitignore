@@ -1,0 +1,7 @@
+# local source copy — live file is index.html
+black-label-menu.html
+# other project in this folder — not part of this site
+patron-pharmacy/
+# local logs
+dev.log
+dev.err.log
