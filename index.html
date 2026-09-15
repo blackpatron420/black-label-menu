@@ -266,12 +266,7 @@
             cursor: copy; transition: background 0.15s ease;
         }
         .price-row:hover { background: var(--green-soft); }
-        .price-row::after {
-            content: "העתק"; position: absolute; left: 4px; top: 50%; transform: translateY(-50%);
-            font-size: 0.62rem; letter-spacing: 1px; color: var(--gold);
-            opacity: 0; transition: opacity 0.15s ease; pointer-events: none;
-        }
-        .price-row:hover::after { opacity: 0.85; }
+        .price-row:hover .val { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
         .weight { font-size: 0.88rem; color: var(--muted); white-space: nowrap; font-weight: 500; }
         .dots { flex: 1; border-bottom: 1px dotted var(--dots); transform: translateY(-4px); min-width: 20px; }
         .val { font-weight: 700; font-size: 1rem; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -299,14 +294,12 @@
         @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
         /* services / why-us — numbered ledger, no emoji */
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; margin-top: 16px; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; margin-top: 16px; background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
         .feature {
             background: var(--card); border: none;
-            border-left: 1px solid var(--line-soft);
             padding: 18px 16px; text-align: right;
             transition: background 0.15s ease;
         }
-        .feature:first-child { border-left: none; }
         .feature:hover { transform: none; background: var(--inner); }
         .feature-num {
             font-family: 'Frank Ruhl Libre', serif; font-size: 0.95rem; color: var(--gold);
@@ -330,6 +323,47 @@
         .step span { font-size: 0.76rem; color: var(--muted); line-height: 1.6; }
         .services-divider { height: 1px; background: var(--line); margin: 20px 0 4px; opacity: 0.8; }
         .services-title-sm { font-size: 0.95rem; font-weight: 700; margin-top: 18px; letter-spacing: 0.3px; }
+
+        /* ── 3D specimen viewer (art from the Patron catalogue) ── */
+        .specimen {
+            margin-top: 26px;
+            border: 1px solid var(--line); border-top: 2px solid var(--gold-border);
+            border-radius: var(--radius); background: var(--card); overflow: hidden;
+        }
+        .specimen-top {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            padding: 12px 16px; border-bottom: 1px solid var(--line-soft);
+            font-size: 0.64rem; font-weight: 600; letter-spacing: 2.5px; color: var(--gold);
+        }
+        .specimen-top .ref { color: var(--faint); letter-spacing: 1.5px; }
+        .specimen-stage { position: relative; aspect-ratio: 16 / 8; overflow: hidden; background: radial-gradient(circle at 50% 38%, #232f28 0%, #0B0D0B 68%); }
+        [data-theme="light"] .specimen-stage { background: radial-gradient(circle at 50% 38%, #DCE4D3 0%, #C9D2BF 68%); }
+        .specimen-stage::before {
+            content: ""; position: absolute; inset: 12% 30%; border: 1px solid var(--gold-border);
+            border-radius: 50%; opacity: 0.55; pointer-events: none;
+        }
+        .specimen-stage img {
+            position: absolute; inset: 0; margin: auto; max-width: 70%; max-height: 92%;
+            object-fit: contain; opacity: 0; transition: opacity 0.45s ease;
+            filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.45));
+        }
+        .specimen-stage img.on { opacity: 1; }
+        .specimen-cap {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+            padding: 13px 16px 4px;
+        }
+        .specimen-cap b { font-size: 1.05rem; }
+        .specimen-cap a { font-size: 0.72rem; font-weight: 700; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-border); padding-bottom: 2px; }
+        .specimen-cap span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+        .specimen-tabs { display: flex; margin-top: 12px; border-top: 1px solid var(--line); }
+        .specimen-tabs button {
+            flex: 1; background: transparent; border: none; border-left: 1px solid var(--line-soft);
+            color: var(--muted); font-weight: 700; font-size: 0.76rem; padding: 12px 6px; cursor: pointer;
+            border-bottom: 2px solid transparent; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+        .specimen-tabs button:last-child { border-left: none; }
+        .specimen-tabs button:hover { color: var(--ink); }
+        .specimen-tabs button.on { color: var(--gold); border-bottom-color: var(--gold); background: var(--inner); }
 
         footer { text-align: center; padding: 44px 0 22px; color: var(--muted); font-size: 0.82rem; }
         footer .rule { width: 100%; height: 5px; margin: 0 auto 16px; background: linear-gradient(to bottom, var(--gold) 0 1px, transparent 1px 4px, var(--gold) 4px 5px); opacity: 0.6; }
@@ -416,8 +450,8 @@
             .hero-points { grid-template-columns: 1fr; }
             .hero-points li + li { border-right: none; border-top: 1px solid var(--line); }
             .features-grid { grid-template-columns: 1fr; }
-            .feature { border-left: none; border-top: 1px solid var(--line-soft); }
-            .feature:first-child { border-top: none; }
+            .specimen-stage { aspect-ratio: 4 / 3; }
+            .specimen-stage::before { inset: 8% 12%; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -447,6 +481,7 @@
             <a class="nav-chip" href="#subzero">סאב זירו</a>
             <a class="nav-chip" href="#greenhouse">חממה</a>
             <a class="nav-chip" href="#boutique">בוטיק 24</a>
+            <a class="nav-chip" href="#candycanda">קאנדי</a>
             <a class="nav-chip" href="#hash">חשיש</a>
             <a class="nav-chip" href="#specials">שקיות</a>
             <a class="nav-chip" href="#stock">מלאי</a>
@@ -464,6 +499,24 @@
                 <li><b>מלאי חי</b>מתעדכן באופן שוטף</li>
             </ul>
         </header>
+
+        <!-- 3D specimen viewer — catalogue artwork, menu stays a menu -->
+        <section class="specimen" id="specimen" aria-label="תצוגת תלת-ממד של הזנים">
+            <div class="specimen-top"><span>OBJECT STUDY · 360</span><span class="ref" id="specimenRef">REF/014</span></div>
+            <div class="specimen-stage" id="specimenStage">
+                <img id="specimenImgA" alt="תצוגת זן בתלת-ממד">
+                <img id="specimenImgB" alt="">
+            </div>
+            <div class="specimen-cap">
+                <div><b id="specimenName">מס' 23 — סאב זירו</b><span>מודל תלת-ממד מתוך קטלוג Patron — מסובב אוטומטית</span></div>
+                <a id="specimenLink" href="#subzero">למחירון הזן ←</a>
+            </div>
+            <div class="specimen-tabs" role="tablist">
+                <button class="on" data-spec="0" role="tab">סאב זירו 23</button>
+                <button data-spec="1" role="tab">בוטיק 24</button>
+                <button data-spec="2" role="tab">חשיש ספרדי</button>
+            </div>
+        </section>
 
         <main class="menu-grid">
 
@@ -745,6 +798,60 @@
                 applyTheme(cur === 'dark' ? 'light' : 'dark');
             });
         })();
+
+        /* ── 3D specimen viewer ── */
+        (function () {
+            var SPECIMENS = [
+                { dir: "menu-art/no-23-sub-zero", name: "מס' 23 — סאב זירו", ref: "REF/014", link: "#subzero" },
+                { dir: "menu-art/no-24-medium-boutique", name: "מס' 24 — בוטיק בינוני", ref: "REF/017", link: "#boutique" },
+                { dir: "menu-art/spanish-hash", name: "חשיש ספרדי רפואי", ref: "REF/015", link: "#hash" }
+            ];
+            var FRAMES = ["front", "quarter", "side", "rear", "side", "quarter"];
+            var stage = document.getElementById('specimenStage');
+            var imgA = document.getElementById('specimenImgA');
+            var imgB = document.getElementById('specimenImgB');
+            var nameEl = document.getElementById('specimenName');
+            var refEl = document.getElementById('specimenRef');
+            var linkEl = document.getElementById('specimenLink');
+            var tabs = document.querySelectorAll('.specimen-tabs button');
+            if (!stage || !imgA) return;
+            var spec = 0, frame = 0, showingA = true;
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            SPECIMENS.forEach(function (s) {
+                FRAMES.forEach(function (f) { var im = new Image(); im.src = s.dir + "/" + f + ".png"; });
+            });
+            function src() { return SPECIMENS[spec].dir + "/" + FRAMES[frame] + ".png"; }
+            function render() {
+                var showEl = showingA ? imgA : imgB;
+                var hideEl = showingA ? imgB : imgA;
+                showEl.src = src();
+                showEl.classList.add('on');
+                hideEl.classList.remove('on');
+                showingA = !showingA;
+            }
+            function select(i) {
+                spec = i; frame = 0;
+                nameEl.textContent = SPECIMENS[i].name;
+                refEl.textContent = SPECIMENS[i].ref;
+                linkEl.setAttribute('href', SPECIMENS[i].link);
+                tabs.forEach(function (t, j) { t.classList.toggle('on', j === i); });
+                render();
+            }
+            tabs.forEach(function (t) {
+                t.addEventListener('click', function () { select(Number(t.getAttribute('data-spec'))); });
+            });
+            select(0);
+            if (!reduceMotion) {
+                window.setInterval(function () {
+                    if (!document.hidden) { frame = (frame + 1) % FRAMES.length; render(); }
+                }, 1600);
+            }
+        })();
+
+        /* hint on price rows */
+        document.querySelectorAll('.price-row').forEach(function (row) {
+            row.setAttribute('title', 'לחץ להעתקה');
+        });
 
         /* active nav highlight only — no reveal animation, everything visible immediately */
         var navChips = document.querySelectorAll('.nav-chip');
