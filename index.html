@@ -5,7 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0D0C0A">
-    <title>BLACK LABEL • תפריט מחירון VIP</title>
+    <title>BLACK LABEL • תפריט מחירון VIP — מחירים מעודכנים</title>
+    <meta name="description" content="תפריט מחירון VIP של BLACK LABEL — פרחים, רפואי, חשיש, מון רוקס, וויפים, אכיל ומארזים. מחירים מעודכנים ל־13.12.2026, משלוחים 30–90 דקות.">
+    <meta property="og:title" content="BLACK LABEL • תפריט מחירון VIP">
+    <meta property="og:description" content="המחירון המעודכן — כל הזנים והמוצרים במלאי, עם מחירים ומשלוחים.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="he_IL">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%230D0C0A'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='42' font-weight='700' text-anchor='middle' fill='%23C2A14D'%3EB%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         /* ── BLACK LABEL — editorial, not AI ──
@@ -81,7 +87,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
         body, button { font-family: 'Heebo', sans-serif; }
-        .serif, .hero h1, .card-title, .mono-num, .modal-title, .brand-mark { font-family: 'Frank Ruhl Libre', 'Heebo', serif; }
+        .serif, .hero h1, .card-title, .mono-num, .brand-mark, .sub-title { font-family: 'Frank Ruhl Libre', 'Heebo', serif; }
 
         ::selection { background: var(--gold); color: #111; }
 
@@ -93,13 +99,11 @@
             transition: background-color 0.3s ease, color 0.3s ease;
             -webkit-font-smoothing: antialiased;
         }
-        /* film grain — kills the flat AI gradient look */
         body::before {
             content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
             opacity: var(--grain-opacity);
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
         }
-        /* double hairline at very top — label house style */
         body::after {
             content: ""; position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 200;
             background: linear-gradient(to bottom, var(--gold) 0 1px, transparent 1px 3px, var(--gold) 3px 4px);
@@ -134,6 +138,7 @@
             border: 1px solid var(--gold-border);
             padding: 10px 20px; border-radius: 2px;
             font-weight: 700; font-size: 0.82rem; letter-spacing: 0.5px; cursor: pointer;
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
             transition: background 0.2s ease, transform 0.15s ease;
         }
         .top-cta:hover { background: var(--cta-hover); transform: none; }
@@ -219,12 +224,12 @@
             transition: border-color 0.25s ease, background-color 0.3s ease;
             opacity: 1; transform: none;
         }
-        .card.in { opacity: 1; transform: none; }
         .card:hover { transform: none; box-shadow: var(--shadow-hover); border-top-color: var(--gold); }
         .full-width { grid-column: 1 / -1; }
 
         .media { border-radius: 2px; overflow: hidden; background: var(--media-bg); margin-bottom: 12px; border: 1px solid var(--line-soft); }
         .media video, .media img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.92) contrast(1.03); }
+        .media.contain img, .media.contain video { object-fit: contain; }
         .media-16x10 { aspect-ratio: 16 / 10; }
         .media-grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-bottom: 16px; }
         .media-grid-2 .media { margin-bottom: 0; }
@@ -255,7 +260,6 @@
             padding: 5px 10px; border-radius: 2px; margin-bottom: 12px;
         }
         .tag-green { background: transparent; color: var(--gold); border: 1px solid var(--gold-border); }
-        .tag-gold { background: transparent; color: var(--gold); border: 1px solid var(--gold-border); }
 
         .price-list { list-style: none; border-top: 1px solid var(--line-soft); }
         .price-row {
@@ -271,9 +275,23 @@
         .dots { flex: 1; border-bottom: 1px dotted var(--dots); transform: translateY(-4px); min-width: 20px; }
         .val { font-weight: 700; font-size: 1rem; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-        /* specials */
-        .specials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-        .specials-grid .price-list { background: var(--inner); border: 1px solid var(--line-soft); border-radius: 2px; padding: 4px 14px; }
+        .mini-note { font-size: 0.72rem; color: var(--faint); line-height: 1.7; margin-top: 12px; }
+        .mini-note b { color: var(--muted); font-weight: 600; }
+        .warn {
+            margin-top: 14px; padding: 12px 14px; border-radius: 2px;
+            background: var(--gold-soft); border: 1px solid var(--gold-border);
+            color: var(--muted); font-size: 0.74rem; line-height: 1.7;
+        }
+        .warn b { color: var(--gold); }
+
+        .medical-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
+        .sub-card { background: var(--inner); border: 1px solid var(--line-soft); border-radius: 2px; padding: 14px; }
+        .sub-title { font-size: 1.2rem; font-weight: 700; margin: 2px 0 4px; }
+        .sub-copy { font-size: 0.78rem; color: var(--muted); line-height: 1.65; margin-bottom: 10px; }
+
+        .box-list { list-style: none; display: grid; gap: 8px; margin-top: 4px; }
+        .box-list li { position: relative; padding-right: 18px; font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+        .box-list li::before { content: "—"; position: absolute; right: 0; color: var(--gold); }
 
         /* stock — ticket stubs, not candy pills */
         .strains-flex { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
@@ -292,6 +310,19 @@
         }
         .live-dot i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: livePulse 2.2s infinite; }
         @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+        /* delivery + reviews */
+        .delivery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1px; margin-top: 14px; background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+        .delivery-row { display: flex; align-items: baseline; gap: 10px; background: var(--card); padding: 13px 14px; }
+        .delivery-row b { flex: 1; font-size: 0.84rem; font-weight: 600; }
+        .delivery-row span { font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+        .delivery-row em { font-style: normal; font-size: 0.84rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 8px; }
+        .review-card { background: var(--inner); border: 1px solid var(--line-soft); border-radius: 2px; padding: 16px; }
+        .stars { color: var(--gold); letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 8px; }
+        .review-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.7; margin-bottom: 10px; }
+        .review-card b { font-size: 0.78rem; color: var(--ink); }
 
         /* services / why-us — numbered ledger, no emoji */
         .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; margin-top: 16px; background: var(--line); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
@@ -324,7 +355,17 @@
         .services-divider { height: 1px; background: var(--line); margin: 20px 0 4px; opacity: 0.8; }
         .services-title-sm { font-size: 0.95rem; font-weight: 700; margin-top: 18px; letter-spacing: 0.3px; }
 
-        /* ── 3D specimen viewer (art from the Patron catalogue) ── */
+        .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .cta-row .btn { flex: 1 1 180px; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+        .btn { padding: 13px 20px; border-radius: 2px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.4px; cursor: pointer; border: 1px solid transparent; transition: background 0.15s ease; }
+        .btn-wa { background: #25D366; color: #07140B; border-color: #1EA855; }
+        .btn-wa:hover { background: #2EE878; }
+        .btn-tg { background: #229ED9; color: #04121A; border-color: #1B82B1; }
+        .btn-tg:hover { background: #2BB1F0; }
+        .btn-vip { background: var(--cta); color: var(--cta-ink); border-color: var(--gold-border); }
+        .btn-vip:hover { background: var(--cta-hover); }
+
+        /* ── featured catalogue viewer ── */
         .specimen {
             margin-top: 26px;
             border: 1px solid var(--line); border-top: 2px solid var(--gold-border);
@@ -343,7 +384,7 @@
             border-radius: 50%; opacity: 0.55; pointer-events: none;
         }
         .specimen-stage img {
-            position: absolute; inset: 0; margin: auto; max-width: 70%; max-height: 92%;
+            position: absolute; inset: 0; margin: auto; max-width: 92%; max-height: 92%;
             object-fit: contain; opacity: 0; transition: opacity 0.45s ease;
             filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.45));
         }
@@ -368,52 +409,7 @@
         footer { text-align: center; padding: 44px 0 22px; color: var(--muted); font-size: 0.82rem; }
         footer .rule { width: 100%; height: 5px; margin: 0 auto 16px; background: linear-gradient(to bottom, var(--gold) 0 1px, transparent 1px 4px, var(--gold) 4px 5px); opacity: 0.6; }
         footer small { display: block; margin-top: 8px; font-size: 0.66rem; letter-spacing: 3px; color: var(--faint); }
-
-        /* ── modal ── */
-        .modal-overlay {
-            position: fixed; inset: 0; z-index: 999;
-            background: rgba(8, 7, 5, 0.72);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            display: flex; align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
-            padding: 20px;
-        }
-        .modal-overlay.active { opacity: 1; pointer-events: all; }
-        .modal-card {
-            background: var(--modal-bg); color: var(--ink);
-            border: 1px solid var(--gold-border);
-            outline: 1px solid var(--gold-border); outline-offset: 4px;
-            border-radius: 2px; padding: 36px 30px 28px;
-            max-width: 430px; width: 100%; text-align: center; position: relative;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-            transform: translateY(14px); transition: transform 0.25s ease;
-        }
-        .modal-overlay.active .modal-card { transform: translateY(0); }
-        .close-btn {
-            position: absolute; top: 10px; left: 10px;
-            width: 30px; height: 30px; border-radius: 2px;
-            border: 1px solid var(--line); background: transparent; color: var(--muted);
-            font-size: 1rem; cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease;
-        }
-        .close-btn:hover { color: var(--ink); border-color: var(--gold); background: transparent; }
-        .modal-kicker { font-size: 0.62rem; letter-spacing: 4px; color: var(--gold); margin-bottom: 10px; }
-        .modal-title { font-size: 2rem; font-weight: 900; color: var(--ink); line-height: 1.15; }
-        .modal-sub { color: var(--muted); font-size: 0.86rem; margin-top: 6px; font-weight: 400; }
-        .modal-offer {
-            background: var(--gold-soft); border: 1px solid var(--gold-border);
-            border-radius: 2px; padding: 16px; margin: 18px 0 22px;
-            color: var(--ink); font-size: 1rem; font-weight: 500;
-        }
-        .modal-offer b { color: var(--gold-deep); font-size: 1.2rem; }
-        [data-theme="dark"] .modal-offer b { color: var(--gold); }
-        .modal-actions { display: flex; gap: 10px; }
-        .btn { padding: 13px 20px; border-radius: 2px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.4px; cursor: pointer; border: 1px solid transparent; transition: background 0.15s ease; }
-        .btn-claim { background: var(--cta); color: var(--cta-ink); border-color: var(--gold-border); flex: 2; }
-        .btn-claim:hover { background: var(--cta-hover); transform: none; }
-        .btn-decline { background: transparent; border-color: var(--line); color: var(--muted); flex: 1; }
-        .btn-decline:hover { color: var(--ink); border-color: var(--gold-border); }
-
-        .confetti-piece { position: fixed; z-index: 1000; pointer-events: none; width: 9px; height: 14px; border-radius: 2px; top: 40%; }
+        footer .age { display: block; margin-top: 10px; font-size: 0.68rem; color: var(--faint); letter-spacing: 0.5px; }
 
         .toast {
             position: fixed; bottom: 24px; left: 50%;
@@ -424,26 +420,25 @@
             font-weight: 600; font-size: 0.83rem; letter-spacing: 0.2px;
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
             transition: transform 0.3s ease;
+            max-width: calc(100vw - 40px); text-align: center;
         }
         .toast.show { transform: translate(-50%, 0); }
 
-        .float-vip {
+        .float-order {
             position: fixed; bottom: 22px; left: 22px; z-index: 90;
             width: 52px; height: 52px; border-radius: 2px;
             display: grid; place-items: center;
-            cursor: pointer; background: var(--cta); color: var(--cta-ink);
+            cursor: pointer; background: #25D366; color: #fff;
             border: 1px solid var(--gold-border);
-            opacity: 0; pointer-events: none; transform: scale(0.9);
-            transition: opacity 0.25s ease, transform 0.25s ease;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, background 0.2s ease;
         }
-        .float-vip svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
-        .float-vip.show { opacity: 1; pointer-events: all; transform: scale(1); }
-        .float-vip:hover { transform: scale(1.04); }
+        .float-order svg { width: 24px; height: 24px; fill: currentColor; }
+        .float-order:hover { transform: scale(1.05); background: #2EE878; }
 
         @media (max-width: 640px) {
             body { padding: 0 12px 12px; }
             .media-grid-2 { grid-template-columns: 1fr; }
-            .modal-actions { flex-direction: column; }
             .topbar { flex-wrap: wrap; }
             .top-actions { width: 100%; justify-content: flex-end; }
             .theme-toggle { padding: 8px 12px; }
@@ -471,269 +466,396 @@
                 <button class="theme-toggle" id="themeToggle" title="החלף מצב תצוגה" aria-label="החלף בין מצב כהה לבהיר">
                     <span class="t-icon" id="themeIcon"></span><span id="themeLabel">בהיר</span>
                 </button>
-                <button class="top-cta" id="topDealBtn">למבצע VIP</button>
+                <a class="top-cta" href="https://wa.me/message/O3MNS2PXWL6FD1" target="_blank" rel="noopener noreferrer">להזמנה</a>
             </div>
         </div>
 
-        <nav class="site-nav">
-            <a class="nav-chip" href="#kali">קאלי 21</a>
-            <a class="nav-chip" href="#sug22">סוג 22</a>
-            <a class="nav-chip" href="#subzero">סאב זירו</a>
-            <a class="nav-chip" href="#greenhouse">חממה</a>
-            <a class="nav-chip" href="#boutique">בוטיק 24</a>
-            <a class="nav-chip" href="#candycanda">קאנדי</a>
+        <nav class="site-nav" aria-label="ניווט בתפריט">
+            <a class="nav-chip" href="#screamberry">קאלי 26</a>
+            <a class="nav-chip" href="#zkittelz">קאלי 21</a>
+            <a class="nav-chip" href="#gmo12">בוטיק 12</a>
+            <a class="nav-chip" href="#gorilla13">בוטיק 13</a>
+            <a class="nav-chip" href="#medical">רפואי</a>
             <a class="nav-chip" href="#hash">חשיש</a>
-            <a class="nav-chip" href="#specials">שקיות</a>
+            <a class="nav-chip" href="#moonrocks">מון רוקס</a>
+            <a class="nav-chip" href="#vapes">וויפים</a>
+            <a class="nav-chip" href="#edibles">אכיל</a>
+            <a class="nav-chip" href="#box">מארז</a>
+            <a class="nav-chip" href="#delivery">משלוח</a>
+            <a class="nav-chip" href="#reviews">ביקורות</a>
             <a class="nav-chip" href="#stock">מלאי</a>
             <a class="nav-chip" href="#services">שירות</a>
         </nav>
 
         <header class="hero" id="top">
-            <span class="hero-eyebrow">Black Label — Est. 2026</span>
+            <span class="hero-eyebrow">Black Label — Updated 13.12.2026</span>
             <h1>תפריט מחירון <span class="thin">VIP</span></h1>
             <p>משלוחים מהירים &nbsp;·&nbsp; איכות ללא פשרות &nbsp;·&nbsp; זנים נבחרים</p>
-            <div class="hero-meta">מהדורת VIP &nbsp;·&nbsp; No. 001</div>
+            <div class="hero-meta">מהדורת VIP &nbsp;·&nbsp; מחירון מס' 002 &nbsp;·&nbsp; עודכן 13.12.2026</div>
             <ul class="hero-points">
-                <li><b>צילום אמיתי</b>כל תמונה מהשטח שלנו</li>
+                <li><b>צילום אמיתי</b>כל תמונה מהמלאי שלנו</li>
                 <li><b>העתקה בלחיצה</b>לוחצים על מחיר ומזמינים</li>
-                <li><b>מלאי חי</b>מתעדכן באופן שוטף</li>
+                <li><b>משלוח 30–90 דק'</b>ברוב אזורי הארץ</li>
             </ul>
         </header>
 
-        <!-- 3D specimen viewer — catalogue artwork, menu stays a menu -->
-        <section class="specimen" id="specimen" aria-label="תצוגת תלת-ממד של הזנים">
-            <div class="specimen-top"><span>OBJECT STUDY · 360</span><span class="ref" id="specimenRef">REF/014</span></div>
+        <!-- featured catalogue viewer -->
+        <section class="specimen" id="featured" aria-label="תצוגת זנים נבחרים">
+            <div class="specimen-top"><span>FEATURED · CURRENT STOCK</span><span class="ref" id="specimenRef">REF/026</span></div>
             <div class="specimen-stage" id="specimenStage">
-                <img id="specimenImgA" alt="תצוגת זן בתלת-ממד">
+                <img id="specimenImgA" alt="Screamberry 26">
                 <img id="specimenImgB" alt="">
             </div>
             <div class="specimen-cap">
-                <div><b id="specimenName">מס' 23 — סאב זירו</b><span>מודל תלת-ממד מתוך קטלוג Patron — מסובב אוטומטית</span></div>
-                <a id="specimenLink" href="#subzero">למחירון הזן ←</a>
+                <div><b id="specimenName">Screamberry — קאלי 26</b><span>תצוגת קטלוג · תמונות אמיתיות מהמלאי</span></div>
+                <a id="specimenLink" href="#screamberry">למחירון ←</a>
             </div>
-            <div class="specimen-tabs" role="tablist">
-                <button class="on" data-spec="0" role="tab">סאב זירו 23</button>
-                <button data-spec="1" role="tab">בוטיק 24</button>
-                <button data-spec="2" role="tab">חשיש ספרדי</button>
+            <div class="specimen-tabs" role="tablist" aria-label="בחירת זן לתצוגה">
+                <button class="on" data-spec="0" role="tab" aria-selected="true">Screamberry 26</button>
+                <button data-spec="1" role="tab" aria-selected="false">Zkittelz 21</button>
+                <button data-spec="2" role="tab" aria-selected="false">חשיש לבנוני</button>
             </div>
         </section>
 
         <main class="menu-grid">
 
-            <!-- קאלי -->
-            <section class="card" id="kali">
-                <div class="mono-head"><span class="mono-num">21</span><span class="mono-sub">TOP LEVEL • פרימיום</span></div>
-                <div class="card-eyebrow">פרח • TOP LEVEL</div>
-                <h2 class="card-title">זן 21 - קאלי</h2>
-                <p class="card-sub">הזן המוביל של התפריט.</p>
-                <ul class="price-list">
-                    <li class="price-row" data-price="₪350"><span class="weight">5 גרם</span><span class="dots"></span><span class="val">₪350</span></li>
-                    <li class="price-row" data-price="₪500"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪500</span></li>
-                    <li class="price-row" data-price="₪900"><span class="weight">20 גרם</span><span class="dots"></span><span class="val">₪900</span></li>
-                    <li class="price-row" data-price="₪1,200"><span class="weight">30 גרם</span><span class="dots"></span><span class="val">₪1,200</span></li>
-                    <li class="price-row" data-price="₪1,500"><span class="weight">50 גרם</span><span class="dots"></span><span class="val">₪1,500</span></li>
-                </ul>
-            </section>
-
-            <!-- סוג 22 -->
-            <section class="card" id="sug22">
-                <div class="mono-head"><span class="mono-num">22</span><span class="mono-sub">EXCLUSIVE • מטורף</span></div>
-                <div class="card-eyebrow">פרח • EXCLUSIVE</div>
-                <h2 class="card-title">סוג 22 - מטורף</h2>
-                <p class="card-sub">אקסקלוסיבי, במלאי מוגבל.</p>
-                <ul class="price-list">
-                    <li class="price-row" data-price="₪350"><span class="weight">5 גרם</span><span class="dots"></span><span class="val">₪350</span></li>
-                    <li class="price-row" data-price="₪450 - ₪500"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪450 - ₪500</span></li>
-                    <li class="price-row" data-price="₪800 - ₪900"><span class="weight">20 גרם</span><span class="dots"></span><span class="val">₪800 - ₪900</span></li>
-                    <li class="price-row" data-price="₪1,100 - ₪1,200"><span class="weight">30 גרם</span><span class="dots"></span><span class="val">₪1,100 - ₪1,200</span></li>
-                    <li class="price-row" data-price="₪1,700 - ₪1,750"><span class="weight">50 גרם</span><span class="dots"></span><span class="val">₪1,700 - ₪1,750</span></li>
-                    <li class="price-row" data-price="₪3,300 - ₪3,350"><span class="weight">100 גרם</span><span class="dots"></span><span class="val">₪3,300 - ₪3,350</span></li>
-                </ul>
-            </section>
-
-            <!-- סאב זירו -->
-            <section class="card" id="subzero">
-                <div class="media media-16x10">
-                    <video src="menu-media/sub-zero.mp4" poster="menu-media/sub-zero.webp" autoplay muted loop playsinline preload="metadata"></video>
-                </div>
-                <div class="media-cap">זן סאב זירו — צילום אמיתי</div>
-                <div class="card-eyebrow">פרח • מס' 23</div>
-                <h2 class="card-title">מס' 23 - סאב זירו</h2>
-                <p class="card-sub">כך זה נראה אצלנו, בלי פילטרים.</p>
-                <ul class="price-list">
-                    <li class="price-row" data-price="₪300 - ₪350"><span class="weight">5 גרם</span><span class="dots"></span><span class="val">₪300 - ₪350</span></li>
-                    <li class="price-row" data-price="₪450 - ₪500"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪450 - ₪500</span></li>
-                    <li class="price-row" data-price="₪800 - ₪900"><span class="weight">20 גרם</span><span class="dots"></span><span class="val">₪800 - ₪900</span></li>
-                    <li class="price-row" data-price="₪1,100 - ₪1,200"><span class="weight">30 גרם</span><span class="dots"></span><span class="val">₪1,100 - ₪1,200</span></li>
-                </ul>
-            </section>
-
-            <!-- חממה -->
-            <section class="card" id="greenhouse">
+            <!-- Screamberry 26 -->
+            <section class="card" id="screamberry">
                 <div class="media-grid-2">
                     <div class="media media-16x10">
-                        <video src="menu-media/greenhouse-02.mp4" poster="menu-media/greenhouse-02.webp" autoplay muted loop playsinline preload="metadata"></video>
+                        <video src="menu-media/screamberry-26-1.mp4" poster="menu-media/screamberry-26-1.webp" autoplay muted loop playsinline preload="metadata"></video>
                     </div>
-                    <div class="media media-16x10">
-                        <img src="menu-media/greenhouse-01.jpg" alt="חממה1" loading="lazy">
+                    <div class="media media-16x10 contain">
+                        <img src="menu-media/screamberry-26.webp" alt="Screamberry 26 — קאלי" loading="lazy">
                     </div>
                 </div>
-                <div class="media-cap">חממה2 (וידאו) • חממה1 (תמונה) — צילומים אמיתיים</div>
-                <div class="card-eyebrow">פרח • חממה</div>
-                <h2 class="card-title">זני חממה (12, 13, 15)</h2>
-                <p class="card-sub">התמורה הכי טובה בתפריט.</p>
+                <div class="media-cap">Screamberry — צילום אמיתי מהמלאי</div>
+                <div class="card-eyebrow">פרח • קאלי 26</div>
+                <h2 class="card-title">Screamberry — קאלי מס 26</h2>
+                <p class="card-sub">גנטיקת בוטיק מקליפורניה. תות מתוק, אשכולית מסוכרת ודיזל — אינדיקה דומיננטית.</p>
+                <span class="tag tag-green">חדש בתפריט</span>
+                <ul class="price-list">
+                    <li class="price-row" data-price="₪400" data-copy="Screamberry 26 · 5 גרם · ₪400"><span class="weight">5 גרם</span><span class="dots"></span><span class="val">₪400</span></li>
+                    <li class="price-row" data-price="₪650" data-copy="Screamberry 26 · 10 גרם · ₪650"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪650</span></li>
+                    <li class="price-row" data-price="₪1,100" data-copy="Screamberry 26 · 20 גרם · ₪1,100"><span class="weight">20 גרם</span><span class="dots"></span><span class="val">₪1,100</span></li>
+                </ul>
+            </section>
+
+            <!-- Zkittelz 21 -->
+            <section class="card" id="zkittelz">
+                <div class="media-grid-2">
+                    <div class="media media-16x10">
+                        <video src="menu-media/zkittelz-21-1.mp4" poster="menu-media/zkittelz-21-1.webp" autoplay muted loop playsinline preload="metadata"></video>
+                    </div>
+                    <div class="media media-16x10 contain">
+                        <img src="menu-media/zkittelz-21.webp" alt="Zkittelz 21 — קאלי" loading="lazy">
+                    </div>
+                </div>
+                <div class="media-cap">Zkittelz — צילום אמיתי מהמלאי</div>
+                <div class="card-eyebrow">פרח • קאלי 21</div>
+                <h2 class="card-title">מס 21 — Zkittelz</h2>
+                <p class="card-sub">Zkittlez × Sunset Sherbet. ענבים, פירות יער ומתיקות קרמית — קלאסיקה קליפורנית.</p>
+                <span class="tag tag-green">קלאסיקה</span>
+                <ul class="price-list">
+                    <li class="price-row" data-price="₪350" data-copy="Zkittelz 21 · 5 גרם · ₪350"><span class="weight">5 גרם</span><span class="dots"></span><span class="val">₪350</span></li>
+                    <li class="price-row" data-price="₪600" data-copy="Zkittelz 21 · 10 גרם · ₪600"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪600</span></li>
+                    <li class="price-row" data-price="₪1,000" data-copy="Zkittelz 21 · 20 גרם · ₪1,000"><span class="weight">20 גרם</span><span class="dots"></span><span class="val">₪1,000</span></li>
+                    <li class="price-row" data-price="₪1,350" data-copy="Zkittelz 21 · 30 גרם · ₪1,350"><span class="weight">30 גרם</span><span class="dots"></span><span class="val">₪1,350</span></li>
+                </ul>
+            </section>
+
+            <!-- GMO 12 -->
+            <section class="card" id="gmo12">
+                <div class="media-grid-2">
+                    <div class="media media-16x10">
+                        <video src="menu-media/gmo-12-1.mp4" poster="menu-media/gmo-12-1.webp" autoplay muted loop playsinline preload="metadata"></video>
+                    </div>
+                    <div class="media media-16x10 contain">
+                        <img src="menu-media/gmo-12.webp" alt="GMO Cookies — מס 12 בוטיק" loading="lazy">
+                    </div>
+                </div>
+                <div class="media-cap">GMO Cookies — צילום אמיתי מהמלאי</div>
+                <div class="card-eyebrow">פרח • בוטיק 12</div>
+                <h2 class="card-title">מס 12 — GMO Cookies</h2>
+                <p class="card-sub">שום, דיזל ואדמה עם עומק מתוק. עוצמתי, עמוק וארומטי — לא זן עדין.</p>
                 <span class="tag tag-green">BEST VALUE</span>
                 <ul class="price-list">
-                    <li class="price-row" data-price="₪250"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪250</span></li>
-                    <li class="price-row" data-price="₪400"><span class="weight">20 גרם</span><span class="dots"></span><span class="val">₪400</span></li>
-                    <li class="price-row" data-price="₪550"><span class="weight">30 גרם</span><span class="dots"></span><span class="val">₪550</span></li>
-                    <li class="price-row" data-price="₪850 - ₪900"><span class="weight">50 גרם</span><span class="dots"></span><span class="val">₪850 - ₪900</span></li>
-                    <li class="price-row" data-price="₪1,500"><span class="weight">100 גרם</span><span class="dots"></span><span class="val">₪1,500</span></li>
+                    <li class="price-row" data-price="₪250" data-copy="GMO Cookies 12 · 10 גרם · ₪250"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪250</span></li>
+                    <li class="price-row" data-price="₪400" data-copy="GMO Cookies 12 · 20 גרם · ₪400"><span class="weight">20 גרם</span><span class="dots"></span><span class="val">₪400</span></li>
+                    <li class="price-row" data-price="₪550" data-copy="GMO Cookies 12 · 30 גרם · ₪550"><span class="weight">30 גרם</span><span class="dots"></span><span class="val">₪550</span></li>
+                    <li class="price-row" data-price="₪900" data-copy="GMO Cookies 12 · 50 גרם · ₪900"><span class="weight">50 גרם</span><span class="dots"></span><span class="val">₪900</span></li>
                 </ul>
             </section>
 
-            <!-- בוטיק -->
-            <section class="card" id="boutique">
+            <!-- Gorilla 13 -->
+            <section class="card" id="gorilla13">
                 <div class="media-grid-2">
                     <div class="media media-16x10">
-                        <video src="menu-media/cookies-aliens-02.mp4" poster="menu-media/cookies-aliens-02.webp" autoplay muted loop playsinline preload="metadata"></video>
+                        <video src="menu-media/gorilla-13-1.mp4" poster="menu-media/gorilla-13-1.webp" autoplay muted loop playsinline preload="metadata"></video>
                     </div>
-                    <div class="media media-16x10">
-                        <img src="menu-media/cookies-aliens.jpg" alt="קוקי אליינס" loading="lazy">
+                    <div class="media media-16x10 contain">
+                        <img src="menu-media/gorilla-13.webp" alt="Gorilla Glue — מס 13 בוטיק" loading="lazy">
                     </div>
                 </div>
-                <div class="media-cap">קוק אליינס 2 (וידאו) • קוקי אליינס (תמונה)</div>
-                <div class="card-eyebrow">פרח • מס' 24</div>
-                <h2 class="card-title">מס' 24 - בוטיק בינוני</h2>
-                <p class="card-sub">בוטיק במחיר נגיש.</p>
+                <div class="media-cap">Gorilla Glue — צילום אמיתי מהמלאי</div>
+                <div class="card-eyebrow">פרח • בוטיק 13</div>
+                <h2 class="card-title">מס 13 — Gorilla Glue</h2>
+                <p class="card-sub">GG4 קלאסי — דיזל, אורן ואדמה. פרחים צפופים ושכבת שרף עשירה.</p>
+                <span class="tag tag-green">BEST VALUE</span>
                 <ul class="price-list">
-                    <li class="price-row" data-price="₪300"><span class="weight">5 גרם</span><span class="dots"></span><span class="val">₪300</span></li>
-                    <li class="price-row" data-price="₪450"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪450</span></li>
-                    <li class="price-row" data-price="₪750"><span class="weight">20 גרם</span><span class="dots"></span><span class="val">₪750</span></li>
-                    <li class="price-row" data-price="₪1,000"><span class="weight">30 גרם</span><span class="dots"></span><span class="val">₪1,000</span></li>
+                    <li class="price-row" data-price="₪250" data-copy="Gorilla Glue 13 · 10 גרם · ₪250"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪250</span></li>
                 </ul>
+                <p class="mini-note"><b>כמויות גדולות:</b> 20 / 30 / 50 גרם — מחיר אישי בוואטסאפ.</p>
             </section>
 
-            <!-- קאנדי קאנדה -->
-            <section class="card" id="candycanda">
-                <div class="media media-16x10">
-                    <video src="menu-media/candy-canda-01.mp4" poster="menu-media/candy-canda-01.webp" autoplay muted loop playsinline preload="metadata"></video>
+            <!-- Medical -->
+            <section class="card full-width" id="medical">
+                <div class="card-eyebrow">רפואי • שני מסלולים</div>
+                <h2 class="card-title">רפואי סילבר / רפואי גולד</h2>
+                <p class="card-sub">שני מסלולי רפואי — בחרו לפי התקציב והאיכות. המוצרים מגיעים באריזות סגורות.</p>
+                <div class="medical-grid">
+                    <div class="sub-card">
+                        <div class="media media-16x10 contain">
+                            <img src="menu-media/medical-silver.webp" alt="רפואי סילבר — אריזות" loading="lazy">
+                        </div>
+                        <div class="media-cap">רפואי סילבר — טווח מחירים נגיש</div>
+                        <h3 class="sub-title">רפואי סילבר</h3>
+                        <p class="sub-copy">טווח מחירים נגיש, מגוון אפשרויות בהתאם לזמינות.</p>
+                        <ul class="price-list">
+                            <li class="price-row" data-price="₪350" data-copy="רפואי סילבר · 1 גרם · ₪350"><span class="weight">1 גרם</span><span class="dots"></span><span class="val">₪350</span></li>
+                            <li class="price-row" data-price="₪600" data-copy="רפואי סילבר · 2 גרם · ₪600"><span class="weight">2 גרם</span><span class="dots"></span><span class="val">₪600</span></li>
+                            <li class="price-row" data-price="₪850" data-copy="רפואי סילבר · 3 גרם · ₪850"><span class="weight">3 גרם</span><span class="dots"></span><span class="val">₪850</span></li>
+                            <li class="price-row" data-price="₪1,200" data-copy="רפואי סילבר · 5 גרם · ₪1,200"><span class="weight">5 גרם</span><span class="dots"></span><span class="val">₪1,200</span></li>
+                        </ul>
+                    </div>
+                    <div class="sub-card">
+                        <div class="media media-16x10 contain">
+                            <img src="menu-media/medical-gold.webp" alt="רפואי גולד — אריזות" loading="lazy">
+                        </div>
+                        <div class="media-cap">רפואי גולד — פרימיום</div>
+                        <h3 class="sub-title">רפואי גולד</h3>
+                        <p class="sub-copy">רמת האיכות הגבוהה בקטלוג, עם בקרת איכות מחמירה.</p>
+                        <ul class="price-list">
+                            <li class="price-row" data-price="₪400" data-copy="רפואי גולד · 1 גרם · ₪400"><span class="weight">1 גרם</span><span class="dots"></span><span class="val">₪400</span></li>
+                            <li class="price-row" data-price="₪750" data-copy="רפואי גולד · 2 גרם · ₪750"><span class="weight">2 גרם</span><span class="dots"></span><span class="val">₪750</span></li>
+                            <li class="price-row" data-price="₪1,000" data-copy="רפואי גולד · 3 גרם · ₪1,000"><span class="weight">3 גרם</span><span class="dots"></span><span class="val">₪1,000</span></li>
+                            <li class="price-row" data-price="₪1,500" data-copy="רפואי גולד · 5 גרם · ₪1,500"><span class="weight">5 גרם</span><span class="dots"></span><span class="val">₪1,500</span></li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="media-cap">גידול קאנדי קאנדה רפואי — צילום אמיתי</div>
-                <div class="card-eyebrow">פרח • גידול ביתי</div>
-                <h2 class="card-title">קאנדי קאנדה רפואי</h2>
-                <p class="card-sub">מהגידול — מחיר לפי כמות, לאישור מולנו.</p>
-                <ul class="price-list">
-                    <li class="price-row" data-price="מחיר לאישור"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">לאישור</span></li>
-                </ul>
+                <p class="mini-note"><b>לתשומת לב:</b> הזנים והמלאי הרפואי משתנים בהתאם לאספקה. לזמינות עדכנית — דברו איתנו.</p>
             </section>
 
-            <!-- חשיש -->
+            <!-- Lebanese Hash -->
             <section class="card full-width" id="hash">
-                <div class="card-eyebrow">חשיש • שלושה סוגים</div>
-                <h2 class="card-title">חשיש ספרדי / לבנוני / מצרי</h2>
-                <p class="card-sub">כל סוג מצולם — בחרו לפי מה שרואים.</p>
+                <div class="card-eyebrow">חשיש • לבנוני</div>
+                <h2 class="card-title">חשיש לבנוני</h2>
+                <p class="card-sub">חשיש מסורתי — גוון חום־אדמדם, מרקם דחוס וארומה עמוקה של אדמה, עץ ותבלינים.</p>
                 <div class="media-grid-4">
-                    <div>
-                        <div class="media"><img src="menu-media/lebanese-hash.jpg" alt="חשיש לבנוני רפואי" loading="lazy"></div>
-                        <div class="media-cap">חשיש לבנוני רפואי</div>
+                    <div class="media">
+                        <img src="menu-media/lebanese-hash.webp" alt="חשיש לבנוני" loading="lazy">
                     </div>
-                    <div>
-                        <div class="media"><video src="menu-media/spanish-hash-01.mp4" poster="menu-media/spanish-hash-01.webp" autoplay muted loop playsinline preload="metadata"></video></div>
-                        <div class="media-cap">חשיש ספרדי רפואי 1</div>
+                    <div class="media">
+                        <video src="menu-media/lebanese-hash-1.mp4" poster="menu-media/lebanese-hash-1.webp" autoplay muted loop playsinline preload="metadata"></video>
                     </div>
-                    <div>
-                        <div class="media"><video src="menu-media/spanish-hash-02.mp4" poster="menu-media/spanish-hash-02.webp" autoplay muted loop playsinline preload="metadata"></video></div>
-                        <div class="media-cap">חשיש ספרדי רפואי 2</div>
+                    <div class="media">
+                        <video src="menu-media/lebanese-hash-2.mp4" poster="menu-media/lebanese-hash-2.webp" autoplay muted loop playsinline preload="metadata"></video>
                     </div>
-                    <div>
-                        <div class="media"><video src="menu-media/egyptian-hash-01.mp4" poster="menu-media/egyptian-hash-01.webp" autoplay muted loop playsinline preload="metadata"></video></div>
-                        <div class="media-cap">חשיש מצרי ירוק רפואי</div>
+                    <div class="media">
+                        <video src="menu-media/lebanese-hash-3.mp4" poster="menu-media/lebanese-hash-3.webp" autoplay muted loop playsinline preload="metadata"></video>
                     </div>
                 </div>
+                <div class="media-cap">חשיש לבנוני — צילום אמיתי מהמלאי</div>
                 <ul class="price-list">
-                    <li class="price-row" data-price="₪300 - ₪350"><span class="weight">ספרדי 10 גרם</span><span class="dots"></span><span class="val">₪300 - ₪350</span></li>
-                    <li class="price-row" data-price="₪500 / ₪750 / ₪1,100"><span class="weight">ספרדי 20 / 30 / 50 גרם</span><span class="dots"></span><span class="val">₪500 / ₪750 / ₪1,100</span></li>
-                    <li class="price-row" data-price="₪800 - ₪1,000"><span class="weight">לבנוני 50 גרם</span><span class="dots"></span><span class="val">₪800 - ₪1,000</span></li>
-                    <li class="price-row" data-price="₪1,400 - ₪1,700"><span class="weight">לבנוני 100 גרם</span><span class="dots"></span><span class="val">₪1,400 - ₪1,700</span></li>
+                    <li class="price-row" data-price="₪800" data-copy="חשיש לבנוני · 50 גרם · ₪800"><span class="weight">50 גרם</span><span class="dots"></span><span class="val">₪800</span></li>
+                    <li class="price-row" data-price="₪1,400" data-copy="חשיש לבנוני · 100 גרם · ₪1,400"><span class="weight">100 גרם</span><span class="dots"></span><span class="val">₪1,400</span></li>
+                </ul>
+                <p class="mini-note"><b>כמויות אחרות:</b> לפי זמינות — בוואטסאפ.</p>
+            </section>
+
+            <!-- Moon Rocks -->
+            <section class="card" id="moonrocks">
+                <div class="media-grid-2">
+                    <div class="media media-16x10">
+                        <video src="menu-media/moon-rocks-1.mp4" poster="menu-media/moon-rocks-1.webp" autoplay muted loop playsinline preload="metadata"></video>
+                    </div>
+                    <div class="media media-16x10">
+                        <img src="menu-media/moon-rocks.webp" alt="מון רוקס" loading="lazy">
+                    </div>
+                </div>
+                <div class="media-cap">Moon Rocks — צילום אמיתי מהמלאי</div>
+                <div class="card-eyebrow">מוצר מיוחד • Moon Rocks</div>
+                <h2 class="card-title">מון רוקס</h2>
+                <p class="card-sub">תפרחה מובחרת עם שכבת טריכומות — מראה גבישי ומרקם עשיר. מוצר בעוצמה גבוהה.</p>
+                <span class="tag tag-green">פרימיום</span>
+                <ul class="price-list">
+                    <li class="price-row" data-price="₪300" data-copy="מון רוקס · 5 גרם · ₪300"><span class="weight">5 גרם</span><span class="dots"></span><span class="val">₪300</span></li>
+                    <li class="price-row" data-price="₪450" data-copy="מון רוקס · 10 גרם · ₪450"><span class="weight">10 גרם</span><span class="dots"></span><span class="val">₪450</span></li>
+                    <li class="price-row" data-price="₪700" data-copy="מון רוקס · 20 גרם · ₪700"><span class="weight">20 גרם</span><span class="dots"></span><span class="val">₪700</span></li>
+                    <li class="price-row" data-price="₪850" data-copy="מון רוקס · 30 גרם · ₪850"><span class="weight">30 גרם</span><span class="dots"></span><span class="val">₪850</span></li>
+                    <li class="price-row" data-price="₪1,100" data-copy="מון רוקס · 50 גרם · ₪1,100"><span class="weight">50 גרם</span><span class="dots"></span><span class="val">₪1,100</span></li>
+                    <li class="price-row" data-price="₪1,900" data-copy="מון רוקס · 100 גרם · ₪1,900"><span class="weight">100 גרם</span><span class="dots"></span><span class="val">₪1,900</span></li>
                 </ul>
             </section>
 
-            <!-- שקיות -->
-            <section class="card full-width" id="specials">
-                <div class="card-eyebrow">כולל משלוח עד הבית</div>
-                <h2 class="card-title">מבצעי שקיות מיוחדים</h2>
-                <p class="card-sub">השקיות עצמן, מצולמות אצלנו.</p>
+            <!-- Vapes -->
+            <section class="card" id="vapes">
                 <div class="media-grid-2">
-                    <div>
-                        <div class="media media-16x10"><img src="menu-media/bags-01.jpg" alt="מלאי משתנה שקיות רופא 1" loading="lazy"></div>
-                        <div class="media-cap">מלאי משתנה שקיות רופא 1</div>
+                    <div class="media media-16x10 contain">
+                        <img src="menu-media/vapes.webp" alt="וויפים קנאביס" loading="lazy">
                     </div>
-                    <div>
-                        <div class="media media-16x10"><img src="menu-media/bags-02.jpg" alt="מלאי משתנה שקיות 2" loading="lazy"></div>
-                        <div class="media-cap">מלאי משתנה שקיות 2</div>
+                    <div class="media media-16x10 contain">
+                        <img src="menu-media/vapes-2.webp" alt="וויפים — דגמים" loading="lazy">
                     </div>
                 </div>
-                <div class="specials-grid">
-                    <ul class="price-list">
-                        <li class="price-row" data-price="₪400 / ₪450"><span class="weight">שקית בודדת</span><span class="dots"></span><span class="val">₪400 / ₪450</span></li>
-                        <li class="price-row" data-price="₪700 / ₪800"><span class="weight">2 שקיות</span><span class="dots"></span><span class="val">₪700 / ₪800</span></li>
-                    </ul>
-                    <ul class="price-list">
-                        <li class="price-row" data-price="₪850 / ₪1,000"><span class="weight">3 שקיות</span><span class="dots"></span><span class="val">₪850 / ₪1,000</span></li>
-                        <li class="price-row" data-price="₪1,050 / ₪1,200"><span class="weight">4 שקיות</span><span class="dots"></span><span class="val">₪1,050 / ₪1,200</span></li>
-                    </ul>
-                    <ul class="price-list">
-                        <li class="price-row" data-price="₪1,250 / ₪1,450"><span class="weight">5 שקיות</span><span class="dots"></span><span class="val">₪1,250 / ₪1,450</span></li>
-                    </ul>
+                <div class="media-cap">וויפים — התמונות להמחשה, הדגמים לפי מלאי</div>
+                <div class="card-eyebrow">תמציות • Vape</div>
+                <h2 class="card-title">וויפים קנאביס</h2>
+                <p class="card-sub">Disposable, 510 Cartridge, Live Resin ו־Live Rosin — לפי הזמינות במלאי.</p>
+                <span class="tag tag-green">לפי זמינות</span>
+                <ul class="price-list">
+                    <li class="price-row" data-price="₪300" data-copy="וויפים קנאביס · יחידה 1 · ₪300"><span class="weight">יחידה 1</span><span class="dots"></span><span class="val">₪300</span></li>
+                    <li class="price-row" data-price="₪550" data-copy="וויפים קנאביס · 2 יחידות · ₪550"><span class="weight">2 יחידות</span><span class="dots"></span><span class="val">₪550</span></li>
+                    <li class="price-row" data-price="₪800" data-copy="וויפים קנאביס · 3 יחידות · ₪800"><span class="weight">3 יחידות</span><span class="dots"></span><span class="val">₪800</span></li>
+                </ul>
+            </section>
+
+            <!-- Edibles -->
+            <section class="card full-width" id="edibles">
+                <div class="card-eyebrow">אכיל • 350MG</div>
+                <h2 class="card-title">עוגיות קנאביס — מארז 5 עוגיות</h2>
+                <p class="card-sub">עוגיות בבית, עם 350 מ״ג THC במארז. מוצר אכיל בעוצמה גבוהה.</p>
+                <div class="media-grid-4">
+                    <div class="media">
+                        <video src="menu-media/cookies-350-1.mp4" poster="menu-media/cookies-350-1.webp" autoplay muted loop playsinline preload="metadata"></video>
+                    </div>
+                    <div class="media">
+                        <img src="menu-media/cookies-350.webp" alt="עוגיות קנאביס — מהתנור" loading="lazy">
+                    </div>
+                    <div class="media">
+                        <img src="menu-media/cookies-350-2.webp" alt="עוגיות קנאביס — מארז" loading="lazy">
+                    </div>
+                    <div class="media">
+                        <img src="menu-media/cookies-350-3.webp" alt="עוגיות קנאביס — צילום" loading="lazy">
+                    </div>
+                </div>
+                <div class="media-cap">עוגיות קנאביס 350MG — צילום אמיתי</div>
+                <ul class="price-list">
+                    <li class="price-row" data-price="₪350" data-copy="עוגיות קנאביס · 5 עוגיות · ₪350"><span class="weight">5 עוגיות</span><span class="dots"></span><span class="val">₪350</span></li>
+                    <li class="price-row" data-price="₪450" data-copy="עוגיות קנאביס · 10 עוגיות · ₪450"><span class="weight">10 עוגיות</span><span class="dots"></span><span class="val">₪450</span></li>
+                    <li class="price-row" data-price="₪800" data-copy="עוגיות קנאביס · 20 עוגיות · ₪800"><span class="weight">20 עוגיות</span><span class="dots"></span><span class="val">₪800</span></li>
+                    <li class="price-row" data-price="₪1,600" data-copy="עוגיות קנאביס · 50 עוגיות · ₪1,600"><span class="weight">50 עוגיות</span><span class="dots"></span><span class="val">₪1,600</span></li>
+                </ul>
+                <div class="warn"><b>חשוב לדעת:</b> אכיל בעוצמה גבוהה. להתחיל במינון קטן, לא לנהוג לאחר צריכה, לא לשלב עם אלכוהול, ולהרחיק מילדים.</div>
+            </section>
+
+            <!-- Smoking box -->
+            <section class="card full-width" id="box">
+                <div class="media-grid-2">
+                    <div class="media media-16x10">
+                        <img src="menu-media/smoking-box.webp" alt="מארז עישון מקצועי VICE SILKY" loading="lazy">
+                    </div>
+                    <div class="media media-16x10">
+                        <video src="menu-media/smoking-box-1.mp4" poster="menu-media/smoking-box-1.webp" autoplay muted loop playsinline preload="metadata"></video>
+                    </div>
+                </div>
+                <div class="media-cap">VICE SILKY — המארז המלא, צילום אמיתי</div>
+                <div class="card-eyebrow">מארז • VICE SILKY</div>
+                <h2 class="card-title">מארז עישון מקצועי</h2>
+                <p class="card-sub">כל מה שצריך במארז אחד — עם עיצוב GTA ואווירת פרימיום.</p>
+                <ul class="box-list">
+                    <li>50 גרם תפזורת בוטיק — אריזה בוואקום</li>
+                    <li>2 עוגיות Citrus Kush באריזה</li>
+                    <li>10 ג'וינטים מוכנים מראש — מגוון זנים</li>
+                    <li>אריזת Vice Silky בעיצוב GTA</li>
+                </ul>
+                <ul class="price-list" style="margin-top:14px;">
+                    <li class="price-row" data-price="₪399" data-copy="מארז עישון VICE SILKY · ₪399"><span class="weight">מארז מלא</span><span class="dots"></span><span class="val">₪399</span></li>
+                </ul>
+            </section>
+
+            <!-- Delivery -->
+            <section class="card full-width" id="delivery">
+                <div class="card-eyebrow">משלוחים • 30–90 דקות</div>
+                <h2 class="card-title">אזורי משלוח וזמנים</h2>
+                <p class="card-sub">דמי משלוח ₪50 ברוב האזורים. אילת — 30–60 דקות, משלוח חינם.</p>
+                <div class="delivery-grid">
+                    <div class="delivery-row"><b>תל אביב</b><span>30–90 דק'</span><em>₪50</em></div>
+                    <div class="delivery-row"><b>מרכז והשרון</b><span>30–90 דק'</span><em>₪50</em></div>
+                    <div class="delivery-row"><b>ירושלים והסביבה</b><span>30–90 דק'</span><em>₪50</em></div>
+                    <div class="delivery-row"><b>חיפה והקריות</b><span>30–90 דק'</span><em>₪50</em></div>
+                    <div class="delivery-row"><b>צפון</b><span>30–90 דק'</span><em>₪50</em></div>
+                    <div class="delivery-row"><b>דרום</b><span>30–90 דק'</span><em>₪50</em></div>
+                    <div class="delivery-row"><b>אילת</b><span>30–60 דק'</span><em>חינם</em></div>
+                </div>
+                <p class="mini-note"><b>איך מזמינים:</b> שולחים הודעה בוואטסאפ או בטלגרם, מציינים זן וכמות — ומקבלים אישור וזמן אספקה.</p>
+            </section>
+
+            <!-- Reviews -->
+            <section class="card full-width" id="reviews">
+                <div class="stock-head">
+                    <h2 class="card-title">ביקורות לקוחות</h2>
+                    <span class="live-dot">5.0 · 2 ביקורות</span>
+                </div>
+                <div class="review-grid">
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 מתוך 5 כוכבים">★★★★★</div>
+                        <p>“i buy yesterday and this was amazing the best i buy in israel !!!!”</p>
+                        <b>uzi</b>
+                    </article>
+                    <article class="review-card">
+                        <div class="stars" aria-label="5 מתוך 5 כוכבים">★★★★★</div>
+                        <p>“ירוק ממש טוב קיבלתי תוך 40 דקות”</p>
+                        <b>גוני</b>
+                    </article>
                 </div>
             </section>
 
-            <!-- מלאי -->
+            <!-- Stock -->
             <section class="card full-width" id="stock">
                 <div class="stock-head">
-                    <h2 class="card-title">זנים זמינים עכשיו במלאי</h2>
-                    <span class="live-dot"><i></i> LIVE · מתעדכן שוטף</span>
+                    <h2 class="card-title">זנים ומוצרים במלאי</h2>
+                    <span class="live-dot"><i></i> עודכן 13.12.2026</span>
                 </div>
                 <div class="strains-flex">
-                    <span class="chip">מס' 0 בוטיק (5ג)</span>
-                    <span class="chip">מס' 1 בוטיק (5ג)</span>
-                    <span class="chip">מס' 5 בוטיק (5ג)</span>
-                    <span class="chip">מס' 6 בוטיק (10ג)</span>
-                    <span class="chip">מס' 7 בוטיק (10ג)</span>
-                    <span class="chip">מס' 8 בוטיק (10ג)</span>
-                    <span class="chip">מס' 9 בוטיק (10ג)</span>
-                    <span class="chip">מס' 10 חממה (10ג)</span>
-                    <span class="chip">מס' 11 חממה (10ג)</span>
-                    <span class="chip">מס' 12 חממה (10ג)</span>
-                    <span class="chip">מס' 13 חממה (10ג)</span>
-                    <span class="chip">מס' 14 בוטיק (10ג)</span>
-                    <span class="chip">מס' 15 חממה (10ג)</span>
-                    <span class="chip">מס' 20 בוטיק מטורף (5ג)</span>
-                    <span class="chip">מס' 21 בוטיק מטורף (5ג)</span>
-                    <span class="chip">מס' 22 בוטיק מטורף (5ג)</span>
+                    <span class="chip">Screamberry 26 · 5g</span>
+                    <span class="chip">Zkittelz 21 · 5g</span>
+                    <span class="chip">מס 12 GMO · 10g</span>
+                    <span class="chip">מס 13 Gorilla · 10g</span>
+                    <span class="chip">רפואי סילבר</span>
+                    <span class="chip">רפואי גולד</span>
+                    <span class="chip">חשיש לבנוני · 50g</span>
+                    <span class="chip">מון רוקס · 5g</span>
+                    <span class="chip">וויפים · יחידה</span>
+                    <span class="chip">עוגיות · 5 יח'</span>
+                    <span class="chip">מארז VICE SILKY</span>
                 </div>
             </section>
 
-            <!-- שירות -->
+            <!-- Services -->
             <section class="card full-width" id="services">
                 <div class="card-eyebrow">למה BLACK LABEL</div>
                 <h2 class="card-title">מה מקבלים אצלנו</h2>
                 <p class="card-sub">כל מה שצריך לדעת לפני שמזמינים — במקום אחד.</p>
                 <div class="features-grid">
-                    <div class="feature"><span class="feature-num">I.</span><b>משלוח מהיר עד הבית</b><span>מזמינים, ומקבלים עד הדלת בלי לצאת מהבית.</span></div>
-                    <div class="feature"><span class="feature-num">II.</span><b>צילומים אמיתיים</b><span>כל תמונה וסרטון מצולמים אצלנו — מה שרואים זה מה שמגיע.</span></div>
-                    <div class="feature"><span class="feature-num">III.</span><b>לחיצה להעתקת מחיר</b><span>לוחצים על כל שורת מחיר והיא מועתקת מיד להזמנה.</span></div>
-                    <div class="feature"><span class="feature-num">IV.</span><b>מלאי מתעדכן שוטף</b><span>הזנים במלאי מתעדכנים כל הזמן — אין הפתעות.</span></div>
-                    <div class="feature"><span class="feature-num">V.</span><b>מבצעי VIP ושקיות</b><span>דילים מיוחדים למזמינים דרך התפריט, כולל משלוח.</span></div>
+                    <div class="feature"><span class="feature-num">I.</span><b>משלוח מהיר עד הבית</b><span>30–90 דקות ברוב האזורים, עד הדלת.</span></div>
+                    <div class="feature"><span class="feature-num">II.</span><b>צילומים אמיתיים</b><span>כל תמונה וסרטון מצולמים מהמלאי שלנו.</span></div>
+                    <div class="feature"><span class="feature-num">III.</span><b>לחיצה להעתקת מחיר</b><span>לוחצים על שורת מחיר ומעתיקים שורת הזמנה מלאה.</span></div>
+                    <div class="feature"><span class="feature-num">IV.</span><b>מחירון מעודכן</b><span>המחירים בעמוד עודכנו ל־13.12.2026.</span></div>
+                    <div class="feature"><span class="feature-num">V.</span><b>הזמנה אישית</b><span>מענה אנושי בוואטסאפ ובטלגרם, לפני ואחרי.</span></div>
                     <div class="feature"><span class="feature-num">VI.</span><b>איכות פרימיום</b><span>זנים נבחרים בקפידה, בלי פשרות על טריות ואיכות.</span></div>
                 </div>
                 <div class="services-divider"></div>
                 <h3 class="services-title-sm">איך מזמינים ב-3 צעדים</h3>
                 <div class="steps">
-                    <div class="step"><span class="step-num">1</span><div><b>בוחרים זן מהתפריט</b><span>גוללים בין הקטגוריות ובוחרים את מה שמתאים.</span></div></div>
-                    <div class="step"><span class="step-num">2</span><div><b>מעתיקים מחיר</b><span>לוחצים על שורת המחיר הרצויה להעתקה מהירה.</span></div></div>
-                    <div class="step"><span class="step-num">3</span><div><b>שולחים ומקבלים</b><span>שולחים את ההזמנה ומקבלים משלוח מהיר עד הבית.</span></div></div>
+                    <div class="step"><span class="step-num">1</span><div><b>בוחרים מוצר מהתפריט</b><span>גוללים בין הקטגוריות ובוחרים את מה שמתאים.</span></div></div>
+                    <div class="step"><span class="step-num">2</span><div><b>מעתיקים מחיר</b><span>לוחצים על שורת המחיר ומקבלים שורת הזמנה מלאה.</span></div></div>
+                    <div class="step"><span class="step-num">3</span><div><b>שולחים ומקבלים</b><span>שולחים בוואטסאפ או בטלגרם ומקבלים משלוח עד הבית.</span></div></div>
+                </div>
+                <div class="cta-row">
+                    <a class="btn btn-wa" href="https://wa.me/message/O3MNS2PXWL6FD1" target="_blank" rel="noopener noreferrer">הזמנה בוואטסאפ</a>
+                    <a class="btn btn-tg" href="https://t.me/+JUWc9YRS8GhjMTY0" target="_blank" rel="noopener noreferrer">טלגרם</a>
+                    <a class="btn btn-vip" href="https://t.me/Tomas1899999" target="_blank" rel="noopener noreferrer">VIP</a>
                 </div>
             </section>
 
@@ -741,31 +863,16 @@
 
         <footer>
             <div class="rule"></div>
-            * הזנים והמלאי משתנים באופן שוטף.
+            * הזנים והמלאי משתנים באופן שוטף. המחירון עודכן ב־13.12.2026.
             <small>BLACK LABEL — VIP MENU • 2026</small>
+            <span class="age">21+ · יש להשתמש באחריות ובהתאם לחוק.</span>
         </footer>
     </div>
 
-    <!-- offer modal -->
-    <div class="modal-overlay" id="dealModal">
-        <div class="modal-card">
-            <button class="close-btn" id="closeXBtn">×</button>
-            <div class="modal-kicker">BLACK LABEL · VIP ONLY</div>
-            <div class="modal-title">מבצע VIP בלעדי</div>
-            <p class="modal-sub">הטבה מיוחדת למזמינים דרך התפריט:</p>
-            <div class="modal-offer">
-                <b>2 שקיות</b> זנים מובחרים ב-<b>₪700</b> בלבד<br>
-                <span style="font-size:0.9rem;">+ משלוח מהיר חינם</span>
-            </div>
-            <div class="modal-actions">
-                <button class="btn btn-claim" id="claimBtn">ממש את ההטבה</button>
-                <button class="btn btn-decline" id="declineBtn">לא תודה</button>
-            </div>
-        </div>
-    </div>
-
     <div class="toast" id="toastMsg"></div>
-    <button class="float-vip" id="floatVip" title="פתח את המבצע" aria-label="פתח את המבצע"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8s-4.5 0-6-1.5C4.5 5 6 3.5 7.5 4.5 9 5.5 12 8 12 8zm0 0s4.5 0 6-1.5c1.5-1.5 0-3-1.5-2C15 5.5 12 8 12 8z"/></svg></button>
+    <a class="float-order" href="https://wa.me/message/O3MNS2PXWL6FD1" target="_blank" rel="noopener noreferrer" title="הזמנה בוואטסאפ" aria-label="הזמנה בוואטסאפ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 13.9c-.24.66-1.36 1.26-1.9 1.3-.5.05-1.1.07-1.78-.14-3-1-4.96-4-5.1-4.2-.15-.2-1.2-1.6-1.2-3.06 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.5l.86 2.1c.07.16.12.34.02.54-.1.2-.15.32-.3.5l-.44.52c-.15.15-.3.32-.13.62.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.5.3.14.47.12.65-.08l1-1.16c.22-.3.42-.22.7-.13l2.24 1.06c.3.15.5.22.57.34.07.13.07.72-.17 1.38Z"/></svg>
+    </a>
 
     <script>
         /* ── dark / light theme — default is DARK ── */
@@ -799,42 +906,41 @@
             });
         })();
 
-        /* ── 3D specimen viewer ── */
+        /* ── featured catalogue viewer ── */
         (function () {
             var SPECIMENS = [
-                { dir: "menu-art/no-23-sub-zero", name: "מס' 23 — סאב זירו", ref: "REF/014", link: "#subzero" },
-                { dir: "menu-art/no-24-medium-boutique", name: "מס' 24 — בוטיק בינוני", ref: "REF/017", link: "#boutique" },
-                { dir: "menu-art/spanish-hash", name: "חשיש ספרדי רפואי", ref: "REF/015", link: "#hash" }
+                { img: "menu-media/screamberry-26.webp", name: "Screamberry — קאלי 26", ref: "REF/026", link: "#screamberry" },
+                { img: "menu-media/zkittelz-21.webp", name: "Zkittelz — קאלי 21", ref: "REF/021", link: "#zkittelz" },
+                { img: "menu-media/lebanese-hash.webp", name: "חשיש לבנוני", ref: "REF/014", link: "#hash" }
             ];
-            var FRAMES = ["front", "quarter", "side", "rear", "side", "quarter"];
-            var stage = document.getElementById('specimenStage');
             var imgA = document.getElementById('specimenImgA');
             var imgB = document.getElementById('specimenImgB');
             var nameEl = document.getElementById('specimenName');
             var refEl = document.getElementById('specimenRef');
             var linkEl = document.getElementById('specimenLink');
             var tabs = document.querySelectorAll('.specimen-tabs button');
-            if (!stage || !imgA) return;
-            var spec = 0, frame = 0, showingA = true;
+            if (!imgA) return;
+            var spec = 0, showingA = true;
             var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            SPECIMENS.forEach(function (s) {
-                FRAMES.forEach(function (f) { var im = new Image(); im.src = s.dir + "/" + f + ".png"; });
-            });
-            function src() { return SPECIMENS[spec].dir + "/" + FRAMES[frame] + ".png"; }
+            SPECIMENS.forEach(function (s) { var im = new Image(); im.src = s.img; });
             function render() {
                 var showEl = showingA ? imgA : imgB;
                 var hideEl = showingA ? imgB : imgA;
-                showEl.src = src();
+                showEl.src = SPECIMENS[spec].img;
+                showEl.alt = SPECIMENS[spec].name;
                 showEl.classList.add('on');
                 hideEl.classList.remove('on');
                 showingA = !showingA;
             }
             function select(i) {
-                spec = i; frame = 0;
+                spec = i;
                 nameEl.textContent = SPECIMENS[i].name;
                 refEl.textContent = SPECIMENS[i].ref;
                 linkEl.setAttribute('href', SPECIMENS[i].link);
-                tabs.forEach(function (t, j) { t.classList.toggle('on', j === i); });
+                tabs.forEach(function (t, j) {
+                    t.classList.toggle('on', j === i);
+                    t.setAttribute('aria-selected', j === i ? 'true' : 'false');
+                });
                 render();
             }
             tabs.forEach(function (t) {
@@ -843,17 +949,17 @@
             select(0);
             if (!reduceMotion) {
                 window.setInterval(function () {
-                    if (!document.hidden) { frame = (frame + 1) % FRAMES.length; render(); }
-                }, 1600);
+                    if (!document.hidden) { select((spec + 1) % SPECIMENS.length); }
+                }, 5200);
             }
         })();
 
         /* hint on price rows */
         document.querySelectorAll('.price-row').forEach(function (row) {
-            row.setAttribute('title', 'לחץ להעתקה');
+            row.setAttribute('title', 'לחץ להעתקת שורת ההזמנה');
         });
 
-        /* active nav highlight only — no reveal animation, everything visible immediately */
+        /* active nav highlight */
         var navChips = document.querySelectorAll('.nav-chip');
         var chipById = {};
         navChips.forEach(function (c) {
@@ -875,7 +981,7 @@
             document.querySelectorAll('section.card').forEach(function (c) { io.observe(c); });
         }
 
-        /* click price to copy */
+        /* click price to copy full order line */
         var toast = document.getElementById('toastMsg');
         var toastTimer;
         function showToast(msg) {
@@ -884,82 +990,27 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
         }
+        function copyText(text) {
+            function fallback() {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                showToast('הועתק: ' + text);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () {
+                    showToast('הועתק: ' + text);
+                }, fallback);
+            } else { fallback(); }
+        }
         document.querySelectorAll('.price-row').forEach(function (row) {
             row.addEventListener('click', function () {
-                var price = row.getAttribute('data-price') || '';
-                function fallback() {
-                    var ta = document.createElement('textarea');
-                    ta.value = price;
-                    document.body.appendChild(ta);
-                    ta.select();
-                    try { document.execCommand('copy'); } catch (e) {}
-                    document.body.removeChild(ta);
-                    showToast('הועתק: ' + price);
-                }
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(price).then(function () {
-                        showToast('הועתק: ' + price);
-                    }, fallback);
-                } else { fallback(); }
+                var text = row.getAttribute('data-copy') || row.getAttribute('data-price') || '';
+                copyText(text);
             });
-        });
-
-        /* modal */
-        var modal = document.getElementById('dealModal');
-        function openModal() { modal.classList.add('active'); }
-        function closeModal() {
-            modal.classList.remove('active');
-            document.getElementById('floatVip').classList.add('show');
-        }
-        document.getElementById('closeXBtn').addEventListener('click', closeModal);
-        document.getElementById('declineBtn').addEventListener('click', closeModal);
-        document.getElementById('topDealBtn').addEventListener('click', openModal);
-        document.getElementById('floatVip').addEventListener('click', function () {
-            this.classList.remove('show');
-            openModal();
-        });
-        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
-        });
-
-        /* confetti on claim */
-        function confettiBurst() {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            var colors = ['#C2A14D', '#E9DFC4', '#8A732E', '#6E6455'];
-            for (var i = 0; i < 40; i++) {
-                var p = document.createElement('div');
-                p.className = 'confetti-piece';
-                p.style.background = colors[i % colors.length];
-                p.style.left = (48 + (Math.random() * 4 - 2)) + 'vw';
-                var dx = (Math.random() * 200 - 100);
-                var dy = -(120 + Math.random() * 220);
-                var dur = (0.9 + Math.random() * 0.9);
-                p.style.transition = 'transform ' + dur + 's cubic-bezier(.22,.9,.36,1), opacity ' + dur + 's ease';
-                document.body.appendChild(p);
-                (function (el, x, y, d) {
-                    requestAnimationFrame(function () {
-                        requestAnimationFrame(function () {
-                            el.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (Math.random() * 540) + 'deg)';
-                            el.style.opacity = '0';
-                        });
-                    });
-                    setTimeout(function () { el.remove(); }, (d + 0.4) * 1000);
-                })(p, dx, dy, dur);
-            }
-        }
-        document.getElementById('claimBtn').addEventListener('click', function () {
-            confettiBurst();
-            showToast('ההטבה נשמרה! תועבר כעת להזמנה.');
-            closeModal();
-        });
-
-        window.addEventListener('DOMContentLoaded', function () {
-            setTimeout(function () {
-                if (sessionStorage.getItem('vip_deal_seen')) return;
-                sessionStorage.setItem('vip_deal_seen', '1');
-                openModal();
-            }, 700);
         });
     </script>
 </body>

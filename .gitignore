@@ -5,3 +5,7 @@ patron-pharmacy/
 # local logs
 dev.log
 dev.err.log
+
+# working files (scraped data, scripts, previews)
+_work/
+
